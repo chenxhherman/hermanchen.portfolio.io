@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herman Chen · Content Strategy & Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-base: #FAFAFA; 
+      --ink: #111827; 
+      --ink-muted: #5C6A7A; 
+      --line: rgba(0, 48, 83, 0.1);
+      
+      --prussian: #003153;
+      --prussian-deep: #001F33;
+      --prussian-light: #E8F0F6;
+      --accent-warm: #D96C42;
+      
+      --grad-btn: linear-gradient(135deg, #003153 0%, #0A4A7A 100%);
+      --grad-btn-hover: linear-gradient(135deg, #001F33 0%, #063251 100%);
+      --grad-text: linear-gradient(135deg, #003153 20%, #608AA6 100%);
+      
+      --font-title: 'Cormorant Garamond', 'Times New Roman', serif;
+      --font-body: 'Poppins', 'Helvetica Neue', sans-serif;
+      --max-w: 1100px; 
+      --radius-card: 32px; 
+      --radius-pill: 100px;
+    }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      background-color: var(--bg-base); 
+      color: var(--ink); 
+      font-family: var(--font-body);
+      font-size: 14px; line-height: 1.7; font-weight: 300;
+      -webkit-font-smoothing: antialiased; padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: ""; position: fixed; z-index: -1; border-radius: 50%;
+      filter: blur(120px); opacity: 0.6; pointer-events: none;
+    }
+    body::before {
+      top: -10%; left: -5%; width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(0, 49, 83, 0.12) 0%, transparent 70%);
+    }
+    body::after {
+      bottom: -10%; right: -5%; width: 40vw; height: 40vw;
+      background: radial-gradient(circle, rgba(217, 108, 66, 0.06) 0%, transparent 70%);
+    }
+
+    .container { max-width: var(--max-w); margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+    section[id] { scroll-margin-top: 8rem; }
+    footer[id] { scroll-margin-top: 2rem; }
+
+    /* ========== 导航栏 ========== */
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem; 
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 1); 
+      position: sticky; top: 1.5rem;
+      z-index: 99999; 
+      margin-bottom: 5rem; 
+      box-shadow: 
+        0 20px 40px -10px rgba(0, 48, 83, 0.15), 
+        0 0 0 1px rgba(0, 48, 83, 0.04),
+        0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.3s ease;
+    }
+    .logo { font-family: var(--font-title); font-size: 1.8rem; font-weight: 600; text-decoration: none; color: var(--prussian); }
+    .nav-links { display: flex; gap: 0.5rem; background: rgba(0, 48, 83, 0.05); padding: 0.3rem; border-radius: var(--radius-pill); }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 400; color: var(--ink-muted); text-decoration: none;
+      padding: 0.5rem 1.2rem; border-radius: var(--radius-pill); transition: all 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--prussian); background: #fff; box-shadow: 0 2px 12px rgba(0, 48, 83, 0.1); }
+    
+    .btn-talk {
+      background: var(--grad-btn); color: #fff; text-decoration: none; padding: 0.6rem 1.4rem;
+      border-radius: var(--radius-pill); font-size: 0.8rem; transition: all 0.3s;
+    }
+    .btn-talk:hover { background: var(--grad-btn-hover); box-shadow: 0 4px 15px rgba(0, 49, 83, 0.3); }
+
+    /* ========== Hero 区域 ========== */
+    .hero { text-align: center; padding: 3rem 1rem 4rem; display: flex; flex-direction: column; align-items: center; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.7);
+      padding: 0.4rem 1rem; border-radius: var(--radius-pill); font-size: 0.75rem;
+      color: var(--ink-muted); border: 1px solid rgba(255,255,255,0.9); margin-bottom: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .status-dot { width: 6px; height: 6px; background: var(--accent-warm); border-radius: 50%; box-shadow: 0 0 0 3px rgba(217, 108, 66, 0.2); }
+    
+    .hero h1 {
+      font-family: var(--font-title); font-size: clamp(3.2rem, 8vw, 7.5rem);
+      font-weight: 500; line-height: 1.0; letter-spacing: -0.02em;
+      margin-bottom: 2rem; max-width: 1200px; color: var(--ink);
+    }
+    .hero h1 em { 
+      font-style: italic; 
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap; 
+    }
+    
+    .hero p { font-size: 1.1rem; color: var(--ink-muted); max-width: 750px; margin-bottom: 0; line-height: 1.8; }
+
+    /* ========== 核心卖点卡片区 ========== */
+    .highlights-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
+      margin: 0 auto 4rem; max-width: 1050px;
+    }
+    .highlight-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #001F33 0%, #003153 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+      padding: 2rem 1.5rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0, 31, 51, 0.2);
+    }
+    .highlight-card:hover {
+      transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0, 31, 51, 0.3); border-color: rgba(255, 255, 255, 0.2);
+    }
+    .bg-icon {
+      position: absolute; bottom: -15px; right: -15px; width: 100px; height: 100px;
+      color: #fff; opacity: 0.06; transition: opacity 0.4s, transform 0.4s;
+      pointer-events: none; z-index: 1;
+    }
+    .highlight-card:hover .bg-icon { opacity: 0.12; transform: scale(1.05) rotate(-5deg); }
+    .highlight-content { position: relative; z-index: 2; }
+    .highlight-card h4 {
+      font-family: var(--font-title); font-size: 1.6rem; font-weight: 600;
+      color: #fff; margin-bottom: 0.6rem; line-height: 1.2; letter-spacing: -0.01em;
+    }
+    .highlight-card p { font-size: 0.8rem; color: rgba(255, 255, 255, 0.65); line-height: 1.6; margin: 0; font-weight: 300; }
+
+    /* ========== 通用区块与排版 ========== */
+    .section-block {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+      backdrop-filter: blur(20px); border-radius: var(--radius-card);
+      padding: 4rem 3.5rem; margin-bottom: 2rem; 
+      box-shadow: 0 10px 40px rgba(0, 48, 83, 0.03), inset 0 1px 0 rgba(255,255,255,1);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .section-block.accent { 
+      background: linear-gradient(180deg, rgba(248, 246, 242, 0.9) 0%, rgba(242, 240, 235, 0.8) 100%);
+      box-shadow: 0 10px 40px rgba(0, 48, 83, 0.02), inset 0 1px 0 rgba(255,255,255,0.8); 
+    }
+    
+    .section-header-wrap {
+      margin-bottom: 3.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line);
+    }
+    .section-header-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--font-title); font-size: 2.8rem; font-weight: 600;
+      letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 1rem; color: var(--ink);
+    }
+    .section-num { font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; color: var(--prussian); letter-spacing: 0.1em; }
+    .section-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-muted); }
+    
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      max-width: 850px;
+      line-height: 1.6;
+      margin-top: 0.5rem;
+    }
+
+    /* ========== 01 Experience ========== */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid; grid-template-columns: 180px 1fr;
+      gap: 2rem; padding: 1.8rem 0; border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-period { 
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em;
+      background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .timeline-role { font-family: var(--font-title); font-size: 1.5rem; font-weight: 600; margin-bottom: 0.2rem; color: var(--ink); }
+    .timeline-company { font-size: 0.85rem; color: var(--ink-muted); }
+
+    /* ========== 02 AI Projects ========== */
+    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .bento-item {
+      background: #fff; padding: 2rem; border-radius: 24px;
+      border: 1px solid var(--line); box-shadow: 0 4px 15px rgba(0, 48, 83, 0.02);
+      transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column;
+    }
+    .bento-item:hover {
+      transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 48, 83, 0.06); border-color: rgba(0, 48, 83, 0.15);
+    }
+    .bento-num { font-size: 0.65rem; font-weight: 500; color: var(--accent-warm); letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .bento-item h3 { font-family: var(--font-title); font-size: 1.4rem; font-weight: 600; color: var(--prussian); margin-bottom: 0.75rem; line-height: 1.3; }
+    .bento-item p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.7; }
+
+    /* ========== 03 Insights ========== */
+    .section-block.dark-insights {
+      background: linear-gradient(135deg, #001F33 0%, #003153 60%, #0A4A7A 100%);
+      box-shadow: 0 20px 50px rgba(0, 31, 51, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.05); color: #fff;
+    }
+    
+    .dark-insights .section-header-wrap { border-bottom-color: rgba(255, 255, 255, 0.15); }
+    .dark-insights .section-title { color: #fff; }
+    .dark-insights .section-num { color: #8FB3D0; }
+    .dark-insights .section-tag { color: #8FB3D0; }
+    .dark-insights .section-subtitle { color: rgba(255, 255, 255, 0.6); }
+
+    .article-full { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .article-full:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .article-full-header { margin-bottom: 1rem; }
+    .article-full-title {
+      font-family: var(--font-title); font-size: 2rem; font-weight: 600;
+      line-height: 1.25; margin-bottom: 0.75rem; color: #fff; transition: all 0.2s;
+    }
+    .article-full-title:hover { color: #A8C7E0; }
+    .article-full-meta { display: flex; gap: 1rem; font-size: 0.78rem; color: #A8C7E0; align-items: center; flex-wrap: wrap; }
+    .article-tag {
+      font-size: 0.65rem; padding: 0.25rem 0.75rem; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15);
+      text-transform: uppercase; letter-spacing: 0.08em; color: #E8F0F6; font-weight: 500;
+    }
+    .article-full-meta a {
+      color: #fff; text-decoration: none; font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4); transition: all 0.2s;
+    }
+    .article-full-meta a:hover { border-bottom-color: #fff; }
+    
+    .article-summary { 
+      font-size: 0.95rem; 
+      color: rgba(255, 255, 255, 0.7); 
+      line-height: 1.8; 
+      margin-top: 0.5rem; 
+      max-width: 900px;
+    }
+
+    /* ========== 04 Background ========== */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .edu-card {
+      padding: 2rem; background: rgba(255,255,255,0.7); border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.9); transition: all 0.3s; box-shadow: 0 4px 15px rgba(0, 48, 83, 0.02);
+    }
+    .edu-card:hover { background: #fff; box-shadow: 0 8px 25px rgba(0, 48, 83, 0.06); }
+    .edu-card h3 { font-family: var(--font-title); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--ink); }
+    .edu-card .degree { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1rem; }
+    .edu-card .date { 
+      font-size: 0.75rem; font-weight: 500; 
+      background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .toolbox-section { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); }
+    .toolbox-section h4 { font-family: var(--font-title); font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem; color: var(--ink); }
+    .tag-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-size: 0.75rem; padding: 0.3rem 0.9rem; background: rgba(255,255,255,0.6);
+      border-radius: var(--radius-pill); border: 1px solid rgba(0, 48, 83, 0.1);
+      color: var(--ink); transition: all 0.3s; cursor: default; backdrop-filter: blur(5px);
+    }
+    .tag:hover { background: var(--grad-btn); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(0,49,83,0.2); }
+
+    /* ========== 页脚 ========== */
+    .footer { text-align: center; padding: 5rem 0 2rem; color: var(--ink-muted); font-size: 0.8rem; }
+    .contact-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; }
+    .contact-links a {
+      color: var(--prussian); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+      border-bottom: 1px solid transparent; transition: border-color 0.2s;
+    }
+    .contact-links a:hover { border-bottom-color: var(--prussian); }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 1024px) {
+      .highlights-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    }
+    @media (max-width: 900px) {
+      .navbar { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .section-block { padding: 3rem 2rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .article-full-title { font-size: 1.6rem; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 0.8rem; }
+      .navbar { top: 0.8rem; border-radius: 20px; }
+      .hero h1 { font-size: 3.2rem; } 
+      .hero h1 em { white-space: normal; } 
+      .highlights-grid { grid-template-columns: 1fr; }
+      .section-header-top { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+      .contact-links { flex-direction: column; gap: 1rem; }
+      .article-full-meta { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <a href="#" class="logo">Herman Chen</a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#ai-projects">AI Projects</a>
+        <a href="#insights">Insights</a>
+        <a href="#education">Background</a>
+      </div>
+      <a href="#contact" class="btn-talk">Contact me ↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Hong Kong based
+      </div>
+      <h1>Scaling Content with<br><em>Strategy, Systems &amp; AI.</em></h1>
+      <!-- 修改点 1：副标题加入 Agentic AI-driven -->
+      <p>Senior Content Manager with 5+ years across HK, SG & US markets. Specializing in content strategy, scalable project management, and <strong>Agentic AI-driven</strong> editorial workflows.</p>
+    </header>
+
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-content">
+          <h4>Content Strategy</h4>
+          <p>5+ years translating complex instruments (ETFs, mutual funds, personal finance) into high-impact content.</p>
+        </div>
+        <svg class="bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      <!-- 修改点 2：核心卖点标题和描述使用 Agentic AI -->
+      <div class="highlight-card">
+        <div class="highlight-content">
+          <h4>Agentic AI Ops</h4>
+          <p>Architecting Agentic AI workflows and automated Content Hubs to scale operations and QA.</p>
+        </div>
+        <svg class="bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+          <rect x="9" y="9" width="6" height="6"></rect>
+          <line x1="9" y1="1" x2="9" y2="4"></line>
+          <line x1="15" y1="1" x2="15" y2="4"></line>
+          <line x1="9" y1="20" x2="9" y2="23"></line>
+          <line x1="15" y1="20" x2="15" y2="23"></line>
+          <line x1="20" y1="9" x2="23" y2="9"></line>
+          <line x1="20" y1="14" x2="23" y2="14"></line>
+          <line x1="1" y1="9" x2="4" y2="9"></line>
+          <line x1="1" y1="14" x2="4" y2="14"></line>
+        </svg>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-content">
+          <h4>Cross-Market</h4>
+          <p>Ensuring strict SFC compliance and localization across HK, SG, and US in 3 languages.</p>
+        </div>
+        <svg class="bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-content">
+          <h4>Systematic Leadership</h4>
+          <p>Managing end-to-end project lifecycles and cross-functional editorial teams.</p>
+        </div>
+        <svg class="bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="6"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+        </svg>
+      </div>
+    </div>
+
+    <section id="experience" class="section-block">
+      <div class="section-header-wrap">
+        <div class="section-header-top">
+          <h2 class="section-title"><span class="section-num">01</span> Experience</h2>
+          <span class="section-tag">Career Timeline</span>
+        </div>
+        <p class="section-subtitle">A track record of driving multi-channel content strategy and editorial operations across leading fintech platforms.</p>
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-period">04/2026 — Present</div>
+          <div>
+            <div class="timeline-role">Content Manager</div>
+            <div class="timeline-company">Longport Technology HK Limited</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">03/2023 — 04/2026</div>
+          <div>
+            <div class="timeline-role">Content Marketing Associate</div>
+            <div class="timeline-company">Endowus HK Limited</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-period">07/2019 — 06/2021</div>
+          <div>
+            <div class="timeline-role">Product Planning Specialist</div>
+            <div class="timeline-company">Guangzhou Guangzhuiyuan Co., Ltd.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-projects" class="section-block accent">
+      <div class="section-header-wrap">
+        <div class="section-header-top">
+          <h2 class="section-title"><span class="section-num">02</span> AI &amp; Automation</h2>
+          <span class="section-tag">Content Operations</span>
+        </div>
+        <p class="section-subtitle">Architecting scalable infrastructure and AI-enabled workflows to empower editorial teams and ensure quality control.</p>
+      </div>
+      
+      <div class="bento-grid">
+        <div class="bento-item">
+          <div class="bento-num">PROJECT 01</div>
+          <h3>Unified Data Dashboard &amp; User Journey Tracking</h3>
+          <p>Integrated external third-party platform APIs (e.g., Workduo, GSC, GA4) with internal data warehouses and AI models to build a unified real-time monitoring dashboard and comprehensive user journey tracking system.</p>
+        </div>
+        <!-- 修改点 3：Project 02 标题和描述使用 Agentic AI -->
+        <div class="bento-item">
+          <div class="bento-num">PROJECT 02</div>
+          <h3>Agentic Editorial Skills</h3>
+          <p>Engineered a suite of Agentic AI workflows for content creation—covering article frameworks, strict compliance checks, factual verification, and tone-of-voice auditing.</p>
+        </div>
+        <div class="bento-item">
+          <div class="bento-num">PROJECT 03</div>
+          <h3>Automated Data &amp; UTM Tracking</h3>
+          <p>Developed an end-to-end data tracking system featuring a UTM generator, automated communication alerts, data management, and real-time statistical reporting.</p>
+        </div>
+        <div class="bento-item">
+          <div class="bento-num">PROJECT 04</div>
+          <h3>Content Quality Diagnostics System</h3>
+          <p>Built an automated diagnostic system for the content library to proactively detect indexing failures, tone-of-voice issues, and HTML table rendering errors (garbled code).</p>
+        </div>
+        <div class="bento-item">
+          <div class="bento-num">PROJECT 05</div>
+          <h3>Website Copy Monitoring</h3>
+          <p>Implemented an automated monitoring and scheduled reporting mechanism for website copy, ensuring brand consistency and up-to-date messaging.</p>
+        </div>
+        <div class="bento-item">
+          <div class="bento-num">PROJECT 06</div>
+          <h3>Multi-Channel Sync Workflow</h3>
+          <p>Built an automated, asynchronous communication pipeline across multiple platforms, drastically reducing friction for cross-functional team collaboration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" class="section-block dark-insights">
+      <div class="section-header-wrap">
+        <div class="section-header-top">
+          <h2 class="section-title"><span class="section-num">03</span> Insights</h2>
+          <span class="section-tag">Published Works</span>
+        </div>
+        <p class="section-subtitle">A selection of published works. I have authored 300+ articles for political/economic media, brokerages, and investment platforms, underpinned by a multidisciplinary analytical background.</p>
+      </div>
+
+      <article class="article-full">
+        <div class="article-full-header">
+          <h3 class="article-full-title">Rates, Oil, AI Valuations, and Politics: What Drives a Sharp US Sell-Off</h3>
+          <div class="article-full-meta">
+            <span class="article-tag">Market Insights</span>
+            <span class="article-tag">Macro Strategy</span>
+            <span>Published: Mar 19, 2026</span>
+            <span>Origin: <a href="https://longbridge.com/en/academy/accounting/blog/rates-oil-ai-valuations-and-politics-what-drives-a-sharp-us-sell-off-101651?channel=OWNN00050" target="_blank">Longbridge Academy ↗</a></span>
+          </div>
+        </div>
+        <p class="article-summary">
+          Analyzes the compounding factors behind recent US market sell-offs, dissecting how interest rates, surging oil prices, AI valuation corrections, and geopolitical tensions converge to drive volatility.
+        </p>
+      </article>
+
+      <article class="article-full">
+        <div class="article-full-header">
+          <h3 class="article-full-title">5 Prompts to Stress-Test the US Midterm Elections: A Post-Election Scenario Guide for Q4 2026</h3>
+          <div class="article-full-meta">
+            <span class="article-tag">Thought Leadership</span>
+            <span class="article-tag">AI Investing</span>
+            <span>Published: Nov 9, 2026</span>
+            <span>Origin: <a href="https://longbridge.com/en/academy/ai-investing/blog/5-prompts-to-stress-test-the-us-midterm-elections-a-post-election-scenario-guide-for-q4-2026-101592?channel=OWNN00050" target="_blank">Longbridge Academy ↗</a></span>
+          </div>
+        </div>
+        <p class="article-summary">
+          Provides a practical stress-test framework utilizing AI-driven prompts to help investors navigate post-election market volatility, evaluate sector-specific policy exposure, and assess portfolio sensitivity to interest rates.
+        </p>
+      </article>
+
+      <article class="article-full">
+        <div class="article-full-header">
+          <h3 class="article-full-title">Words in Motion, Action Begun: How Intelligent Agents Are Redefining Wealth Management</h3>
+          <div class="article-full-meta">
+            <span class="article-tag">Thought Leadership</span>
+            <span class="article-tag">AI &amp; Wealth</span>
+            <span>Published: Nov 13, 2026</span>
+            <span>Origin: <a href="https://longbridge.com/en/academy/ai-investing/blog/words-in-motion-action-begun-how-intelligent-agents-are-redefining-wealth-management-100183?channel=OWNN00050" target="_blank">Longbridge Academy ↗</a></span>
+          </div>
+        </div>
+        <p class="article-summary">
+          Explores the paradigm shift in wealth management driven by autonomous AI agents, highlighting the evolution from basic chatbots to execution tools and the urgent new compliance risks wealth managers must address.
+        </p>
+      </article>
+
+      <article class="article-full">
+        <div class="article-full-header">
+          <h3 class="article-full-title">2026 Comparative Review of Hong Kong Stock Brokerages</h3>
+          <div class="article-full-meta">
+            <span class="article-tag">SEO</span>
+            <span class="article-tag">Market Insights</span>
+            <span>Published: Nov 13, 2026</span>
+            <span>Origin: <a href="https://longbridge.com/en/academy/us-stocks/blog/2026-comparative-review-of-hong-kong-stock-brokerages-100220?channel=OWNN00050" target="_blank">Longbridge Academy ↗</a></span>
+          </div>
+        </div>
+        <p class="article-summary">
+          A comprehensive SEO-driven comparison of leading Hong Kong stock brokerages (Webull, IBKR, Longbridge), evaluating trading costs, regulatory frameworks, market coverage, and AI capabilities to guide retail investors.
+        </p>
+      </article>
+
+      <article class="article-full">
+        <div class="article-full-header">
+          <h3 class="article-full-title">從百度到華爾街風暴眼：Anthropic面臨壓力測試</h3>
+          <div class="article-full-meta">
+            <span class="article-tag">AI &amp; Tech</span>
+            <span class="article-tag">Market Insights</span>
+            <span>Published: Nov 2026 (Issue 48)</span>
+            <span>Origin: <a href="https://www.yzzk.com/article/details/%E4%B8%96%E7%95%8C%E5%8B%95%E6%85%8B%2F2026-48%2F1795579459206%2F%E5%BE%9E%E7%99%BE%E5%BA%A6%E5%88%B0%E8%8F%AF%E7%88%BE%E8%A1%97%E9%A2%A8%E6%9A%B4%E7%9C%BC%20Anthropic%E9%9D%A2%E5%B0%8D%E5%A3%93%E5%8A%9B%E6%B8%AC%E8%A9%A6" target="_blank">亞洲週刊 ↗</a></span>
+          </div>
+        </div>
+        <p class="article-summary">
+          剖析人工智能巨頭 Anthropic 在完成史上最大規模 IPO 後的市場遭遇，探討巨額虧損、版權爭議與 AI 安全敘事之間的深層張力，以及這場 IPO 如何演變為全球資產的去風險風暴。
+        </p>
+      </article>
+
+      <article class="article-full">
+        <div class="article-full-header">
+          <h3 class="article-full-title">美聯儲三年來首次加息：沃什政策轉向與美債壓力</h3>
+          <div class="article-full-meta">
+            <span class="article-tag">Thought Leadership</span>
+            <span class="article-tag">Macro Economy</span>
+            <span>Published: Sep/Oct 2026 (Issue 39)</span>
+            <span>Origin: <a href="https://www.yzzk.com/article/details/%E6%96%B0%E6%80%9D%E7%B6%AD%E5%8F%8A%E5%85%B6%E4%BB%96%E5%B0%88%E6%AC%84%2F2026-39%2F1790136418091%2F%E7%BE%8E%E8%81%AF%E5%84%B2%E4%B8%89%E5%B9%B4%E4%BE%86%E9%A6%96%E6%AC%A1%E5%8A%A0%E6%81%AF%20%E6%B2%83%E4%BB%80%E6%94%BF%E7%AD%96%E8%BD%89%E5%90%91%E8%88%87%E7%BE%8E%E5%82%B5%E5%A3%93%E5%8A%9B/%E7%AD%86%E9%99%A3/%E9%99%B3%E6%98%9F%E6%81%86" target="_blank">亞洲週刊 ↗</a></span>
+          </div>
+        </div>
+        <p class="article-summary">
+          深度解析美聯儲主席凱文·沃什上任後的首次加息決策，探討政策轉向如何重新錨定公信力，並分析加息週期重啟對美債市場及全球美元資產回流的深遠影響。
+        </p>
+      </article>
+
+      <article class="article-full">
+        <div class="article-full-header">
+          <h3 class="article-full-title">NVIDIA股價與AI業震盪</h3>
+          <div class="article-full-meta">
+            <span class="article-tag">AI &amp; Tech</span>
+            <span class="article-tag">Market Insights</span>
+            <span>Published: Nov 2026 (Issue 47)</span>
+            <span>Origin: <a href="https://www.yzzk.com/article/details/%E6%96%B0%E6%80%9D%E7%B6%AD%E5%8F%8A%E5%85%B6%E4%BB%96%E5%B0%88%E6%AC%84%2F2026-47%2F1794973300729%2FNVIDIA%E8%82%A1%E5%83%B9%E8%88%87AI%E6%A5%AD%E9%9C%87%E7%9B%AA/%E7%AD%86%E9%99%A3/%E9%99%B3%E6%98%9F%E6%81%86" target="_blank">亞洲週刊 ↗</a></span>
+          </div>
+        </div>
+        <p class="article-summary">
+          從黃仁勳去職引發的股價震盪切入，深入剖析人工智能擴張中基建、投資與變現週期的嚴重錯配，以及高昂成本轉嫁背後的結構性難題。
+        </p>
+      </article>
+    </section>
+
+    <section id="education" class="section-block accent">
+      <div class="section-header-wrap">
+        <div class="section-header-top">
+          <h2 class="section-title"><span class="section-num">04</span> Background</h2>
+          <span class="section-tag">Education &amp; Toolkit</span>
+        </div>
+        <p class="section-subtitle">An academic foundation in global communication, complemented by a versatile toolkit for modern content creation and design.</p>
+      </div>
+      
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div>
+            <h3>The Chinese University of Hong Kong</h3>
+            <div class="degree">Master of Arts in Global Communication (GPA: 3.5/4.0)</div>
+          </div>
+          <div class="date">09/2021 — 11/2022</div>
+        </div>
+        <div class="edu-card">
+          <div>
+            <h3>Guangdong University of Foreign Studies</h3>
+            <div class="degree">Bachelor of Arts in German (GPA: 3.57/4.0)</div>
+          </div>
+          <div class="date">09/2015 — 06/2019</div>
+        </div>
+      </div>
+      <div class="toolbox-section">
+        <h4>Core Expertise</h4>
+        <!-- 修改点 4：标签使用 Agentic AI & Workflow Automation -->
+        <div class="tag-group" style="margin-bottom: 2rem;">
+          <span class="tag">Mutual Funds &amp; Personal Finance</span>
+          <span class="tag">Financial Content Localization</span>
+          <span class="tag">Content Hub Project Lead</span>
+          <span class="tag">SFC Compliance</span>
+          <span class="tag">Multi-Channel Distribution</span>
+          <span class="tag">Agentic AI & Workflow Automation (Claude, Gemini, ChatGPT)</span>
+          <span class="tag">SEO / ASO</span>
+        </div>
+        <h4>Design &amp; Multimedia</h4>
+        <div class="tag-group">
+          <span class="tag">Figma</span><span class="tag">Axure RP</span>
+          <span class="tag">Adobe Photoshop</span><span class="tag">Premiere Pro</span>
+          <span class="tag">Lightroom</span><span class="tag">DaVinci Resolve</span>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="footer">
+      <div class="contact-links">
+        <a href="tel:+85296395931">+852 9639 5931</a>
+        <a href="mailto:chenxhherman@gmail.com">chenxhherman@gmail.com</a>
+      </div>
+      <p>© 2026 Herman Chen Xingheng. All rights reserved.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.7rem;">Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:underline;">GitHub Pages</a></p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href').substring(1);
+          if (!targetId) return; 
+          
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            
+            const navbar = document.querySelector('.navbar');
+            const navHeight = navbar ? navbar.offsetHeight : 0;
+            const offset = navHeight + 24 + 32; 
+            
+            const elementPosition = targetElement.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - offset;
+            
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
